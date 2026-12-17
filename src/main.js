@@ -1,5 +1,5 @@
 import './style.css'
-
+import "bootstrap/dist/css/bootstrap.css";
 
 let adatok = []
 let app = document.getElementById("app")
@@ -26,7 +26,17 @@ function betoltes() {
     rating.classList.add("card-text")
 
     title.innerText = adat.name
-    rating.innerText = adat.rating
+    rating.innerText = "⭐".repeat(Math.round(adat.rating))
+
+    if (adat.rating >= 4.8) {
+      card.style.backgroundColor = "lightgreen"
+    }
+    else if (adat.rating <= 4) {
+      card.style.backgroundColor = "lightyellow"    
+    }
+
+    card.classList.add("col-3")
+    
 
     cardbody.appendChild(title)
     cardbody.appendChild(rating)
